@@ -1,0 +1,347 @@
+/* Reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Variables */
+:root {
+    --BODY-BGCOLOR: hsla(34, 78%, 91%, 0.6);
+    --HEADER-COLOR: rgb(210, 100, 20);
+    --TEXT-MUTED: hsl(0, 0%, 40%);
+    --COLOR-CORRECT: rgb(15, 200, 15);
+    --COLOR-WRONG: rgb(200, 15, 15);
+    --BORDER-SHADOW: 0 0 2px gray;
+    --BORDER-RADIUS: 1rem;
+    --CARD-RADIUS: 0.625rem;
+
+    --FS-BODY: clamp(1rem, 0.964rem + 0.179vw, 1.125rem);
+    --FS-MEDIUM: clamp(1.125rem, 1.089rem + 0.179vw, 1.25rem);
+    --FS-TITLE: clamp(1.5rem, 1.357rem + 0.714vw, 2rem);
+
+    --SPACE: clamp(1rem, 0.857rem + 0.714vw, 1.5rem);
+}
+
+/* Utility Styles */
+.center {
+    text-align: center;
+}
+
+.no-wrap {
+    white-space: nowrap;
+}
+
+.new-line {
+    white-space: pre-line;
+}
+
+/* General Styles */
+body {
+    min-height: 100dvh;
+    padding-block: 1rem;
+    background-color: var(--BODY-BGCOLOR);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--FS-BODY);
+    line-height: 1.5;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+}
+
+.app-wrapper {
+    width: 100%;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: var(--CARD-RADIUS);
+    margin: 0 auto;
+    padding: var(--SPACE);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 5px #cacaca;
+}
+
+.container.inactive {
+    display: none;
+}
+
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+p {
+    color: var(--TEXT-MUTED);
+    font-weight: bold;
+}
+
+/* Start & Result Styles */
+.start-container {
+    width: min(100% - 2rem, 600px);
+    min-height: 400px;
+}
+
+.result-container {
+    width: min(100% - 2rem, 500px);
+    min-height: 350px;
+}
+
+.container .header {
+    margin-block: 1.5rem 2.5rem;
+}
+
+.header .header__h1 {
+    color: var(--HEADER-COLOR);
+    font-size: var(--FS-TITLE);
+    line-height: 1.2;
+}
+
+.comment {
+    color: var(--HEADER-COLOR);
+    font-size: var(--FS-MEDIUM);
+    font-weight: bolder;
+}
+
+.btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.75em 2em;
+    background-color: var(--HEADER-COLOR);
+    border: none;
+    border-radius: 0.5em;
+    box-shadow: 0 0 2px #000;
+    font-size: 1rem;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    color: #fff;
+    transition: opacity 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn:focus-visible, .btn-secondary:focus-visible {
+    outline: 3px solid var(--HEADER-COLOR);
+    outline-offset: 3px;
+}
+
+.btn-secondary {
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto 0;
+    padding: 0.5em 1.25em;
+    background-color: transparent;
+    border: 2px solid #e0d6c8;
+    border-radius: 0.5em;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--TEXT-MUTED);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .btn:hover:not(:disabled) {
+        outline: 3px solid var(--HEADER-COLOR);
+        outline-offset: 3px;
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--COLOR-WRONG);
+        color: var(--COLOR-WRONG);
+    }
+
+    select:hover {
+        border-color: var(--HEADER-COLOR);
+    }
+
+    .options li:hover:not(.correct):not(.wrong) {
+        background-color: hsla(34, 78%, 85%, 0.9);
+    }
+}
+
+form {
+    display: flex;
+    justify-content: space-evenly;
+    flex-flow: column;
+    gap: 1.5rem;
+}
+
+.select-container {
+    width: min(100%, 350px);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: bold;
+    color: var(--TEXT-MUTED);
+    padding-left: 0.25rem;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-right: 2.5px solid var(--HEADER-COLOR);
+    border-bottom: 2.5px solid var(--HEADER-COLOR);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+    transition: transform 0.25s ease;
+}
+
+.select-wrapper:focus-within::after {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    color: #333;
+    background-color: #fff;
+    border: 2px solid #e0d6c8;
+    border-radius: var(--CARD-RADIUS);
+    box-shadow: var(--BORDER-SHADOW);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--HEADER-COLOR);
+    box-shadow: 0 0 0 3px hsla(25, 83%, 45%, 0.2);
+}
+
+select option {
+    background-color: #fff;
+    color: #333;
+}
+
+/* Quiz Styles */
+.quiz-container {
+    width: min(100% - 2rem, 700px);
+    min-height: 150px;
+    gap: 2em;
+}
+
+.quiz-header {
+    margin-block: 1rem 2rem;
+}
+
+.quiz-header .header__h1 {
+    color: #000;
+    font-size: var(--FS-MEDIUM);
+    line-height: 1.3;
+}
+
+.quiz-main {
+    gap: 1.5em;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+
+.question-and-score {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.options {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0.5em;
+}
+
+.options li {
+    background-color: var(--BODY-BGCOLOR);
+    border-radius: var(--CARD-RADIUS);
+    padding: 1em;
+    box-shadow: var(--BORDER-SHADOW);
+    font-weight: bold;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.options li:focus-visible {
+    outline: 3px solid var(--HEADER-COLOR);
+    outline-offset: 2px;
+}
+
+.options .correct {
+    background-color: var(--COLOR-CORRECT);
+    color: #fff;
+}
+
+.options .wrong {
+    background-color: var(--COLOR-WRONG);
+    color: #fff;
+}
+
+.grade-rails {
+    display: flex;
+    gap: 3px;
+    border-radius: var(--BORDER-RADIUS);
+    overflow: hidden;
+    box-shadow: var(--BORDER-SHADOW);
+}
+
+.grade-rails > div {
+    flex: 1;
+    height: 10px;
+    background-color: var(--BODY-BGCOLOR);
+    transition: background-color 0.5s ease-in-out;
+}
+
+.grade-rail.rail-correct {
+    background-color: var(--COLOR-CORRECT);
+}
+
+.grade-rail.rail-wrong {
+    background-color: var(--COLOR-WRONG);
+}
+
+.back-to-home {
+    padding: 1em;
+}
+
+.no-display {
+    display: none;
+}

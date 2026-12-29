@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content="Faruq Bashir">
+        <meta name="author-alias" content="Mr Ritzy">
+        <meta name="description" content="Quiz generator">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Quiz Time</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <main class="app-wrapper">
+            <!-- Home -->
+            <section class="container start-container" aria-label="Quiz Setup">
+                <header class="header">
+                    <h1 class="header__h1 center">Quiz Time!</h1>
+                </header>
+
+                <div class="card-body start-main">
+                    <p class="start-p center">Test your knowledge with these fun questions</p>
+
+                    <form class="start-form">
+                        <div class="select-container">
+                            <label for="amount">Number of Questions</label>
+                            <div class="select-wrapper">
+                                <select name="amount" id="amount" class="amount">
+                                    <option value="5">5 Questions</option>
+                                    <option value="10" selected>10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20">20 Questions</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="select-container">
+                            <label for="category">Category</label>
+                            <div class="select-wrapper">
+                                <select name="category" id="category" class="category">
+                                    <option value="">Any Category</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="select-container">
+                            <label for="difficulty">Difficulty</label>
+                            <div class="select-wrapper">
+                                <select name="difficulty" id="difficulty" class="difficulty">
+                                    <option value="">Any Difficulty</option>
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="select-container">
+                            <label for="type">Type</label>
+                            <div class="select-wrapper">
+                                <select name="type" id="type" class="type">
+                                    <option value="">Any Type</option>
+                                    <option value="multiple">Multiple Choice</option>
+                                    <option value="boolean">True/False</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn start-btn">Start Quiz</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Quiz -->
+            <section class="container quiz-container inactive" aria-label="Active Quiz">
+                <header class="header quiz-header">
+                    <h1 class="header__h1 quiz-h1 center new-line"></h1>
+                </header>
+
+                <div class="card-body quiz-main">
+                    <div class="main-content">
+                        <div class="question-and-score">
+                            <p class="question-number"></p>
+                            <p class="score"></p>
+                        </div>
+
+                        <ul class="options"></ul>
+
+                        <div class="grade-rails"></div>
+
+                        <button type="button" class="btn-secondary quit-btn">Quit Quiz</button>
+                    </div>
+
+                    <div class="back-to-home no-display">
+                        <button type="button" class="btn back-to-home-btn">Back To Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result -->
+            <section class="container result-container inactive" aria-label="Quiz Results">
+                <header class="header center">
+                    <h1 class="header__h1">Quiz Results</h1>
+                </header>
+
+                <div class="card-body result-main">
+                    <p class="result center"></p>
+                    <p class="comment center"></p>
+                    <button type="button" class="btn restart-btn">Restart Quiz</button>
+                </div>
+            </section>
+        </main>
+
+        <script type="module" src="/script.js"></script>
+    </body>
+</html>
