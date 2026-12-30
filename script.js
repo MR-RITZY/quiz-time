@@ -160,6 +160,7 @@
                 quizMain.classList.add("no-display");
                 questionHtml.textContent = `Failed to load trivia questions: ${e.message}.\n\nPlease go back to home and try again.`;
                 backHome.classList.remove("no-display");
+                backHomeBtn.addEventListener("click", resetToHome);
             } finally {
                 startBtn.disabled = false;
             }
@@ -352,5 +353,4 @@ startForm.addEventListener("submit", handleFormSubmission);
 options.addEventListener("click", presentQuizClick);
 options.addEventListener("keydown", presentQuizKeydown);
 quitBtn.addEventListener("click", resetToHome);
-backHomeBtn.addEventListener("click", resetToHome);
 restartBtn.addEventListener("click", resetToHome);
